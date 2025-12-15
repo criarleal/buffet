@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buffet [NOME DO CLIENTE] — Gastronomia para eventos em Curitiba e todo Paraná</title>
+    <meta name="description" content="Transforme seu evento em uma experiência inesquecível. Buffet [NOME] atende eventos corporativos e sociais com menu personalizado, equipe premiada e atendimento integral." />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              background: '#FAF9F7',
+              primary: '#1E1E1E',
+              accent: '#8B1E1E',
+              'accent-hover': '#6d1616',
+              surface: '#ffffff',
+              muted: '#6B7280',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            backgroundImage: {
+              'hero-pattern': "url('https://picsum.photos/id/431/1920/1080')", 
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Estilos customizados */
+      body {
+        background-color: #FAF9F7;
+        color: #1E1E1E;
+      }
+      
+      .parallax-bg {
+        background-attachment: fixed;
+      }
+      /* Desativar parallax no mobile para performance */
+      @media (max-width: 768px) {
+        .parallax-bg { background-attachment: scroll; }
+      }
+
+      .animate-fade-up {
+        animation: fadeUp 0.8s ease-out forwards;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      
+      @keyframes fadeUp {
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Utilitários de transição */
+      .nav-scrolled {
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(4px);
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      }
+      
+      .nav-transparent {
+        background-color: transparent;
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0"
+  }
+}
+</script>
+</head>
+  <body class="antialiased">
+
+    <!-- HEADER -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 nav-transparent">
+      <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        
+        <!-- Logo -->
+        <div id="logo-text" class="font-serif text-2xl md:text-3xl font-bold tracking-tighter z-50 text-white transition-colors duration-300">
+           BUFFET <span class="text-accent">PREMIUM</span>
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center space-x-10">
+          <a href="#sobre" class="text-sm font-medium tracking-wide hover:text-accent transition-colors nav-link text-white/90">Sobre</a>
+          <a href="#servicos" class="text-sm font-medium tracking-wide hover:text-accent transition-colors nav-link text-white/90">Serviços</a>
+          <a href="#galeria" class="text-sm font-medium tracking-wide hover:text-accent transition-colors nav-link text-white/90">Galeria</a>
+          <a href="#contato" class="text-sm font-medium tracking-wide hover:text-accent transition-colors nav-link text-white/90">Contato</a>
+          
+          <button onclick="scrollToContact()" class="bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md inline-flex items-center justify-center px-8 py-3 text-sm uppercase tracking-widest font-medium transition-all duration-300 ml-4">
+            Orçamento
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden z-50 p-2 -mr-2 text-white" aria-label="Menu">
+          <i data-lucide="menu" class="w-7 h-7"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Overlay -->
+      <div id="mobile-menu" class="fixed inset-0 bg-background z-40 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col items-center justify-center p-6 space-y-8">
+        <a href="#sobre" class="mobile-link font-serif text-3xl text-primary hover:text-accent">Sobre</a>
+        <a href="#servicos" class="mobile-link font-serif text-3xl text-primary hover:text-accent">Serviços</a>
+        <a href="#galeria" class="mobile-link font-serif text-3xl text-primary hover:text-accent">Galeria</a>
+        <a href="#contato" class="mobile-link font-serif text-3xl text-primary hover:text-accent">Contato</a>
+        <button onclick="scrollToContact(); toggleMobileMenu()" class="w-full max-w-xs bg-accent text-white py-4 uppercase tracking-widest font-medium mt-8">
+          Peça Orçamento Rápido
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+      <!-- Imagem de Fundo (Parallax) -->
+      <div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat parallax-bg bg-hero-pattern" role="img" aria-label="Buffet de luxo"></div>
+      
+      <!-- Overlay -->
+      <div class="absolute inset-0 z-10 bg-gradient-to-b from-black/70 via-black/40 to-black/70"></div>
+
+      <!-- Conteúdo -->
+      <div class="relative z-20 container mx-auto px-6 text-center max-w-4xl pt-20 animate-fade-up">
+        <h2 class="text-white/80 text-sm md:text-base tracking-[0.2em] uppercase mb-6 font-medium">
+          Excelência em Gastronomia
+        </h2>
+        
+        <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl text-white leading-tight mb-8 drop-shadow-lg">
+          Seu evento merece ser lembrado — gastronomia, atendimento e estrutura que impressionam.
+        </h1>
+        
+        <p class="text-white/90 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl mx-auto font-light">
+          Atendemos festas, casamentos e eventos corporativos com menus personalizados, equipe profissional e logística completa — já realizamos eventos para autoridades e personalidades do Paraná.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button onclick="scrollToContact()" class="min-w-[200px] bg-accent text-white hover:bg-accent-hover px-8 py-3.5 text-sm uppercase tracking-widest font-medium transition-all duration-300">
+            Peça orçamento rápido
+          </button>
+          <a href="#sobre" class="min-w-[200px] border border-white text-white hover:bg-white hover:text-primary px-8 py-3.5 text-sm uppercase tracking-widest font-medium transition-all duration-300 inline-flex items-center justify-center">
+            Conheça nossa história
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <div class="bg-white border-b border-gray-100 py-8 md:py-12">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <p class="font-serif text-lg md:text-xl text-primary italic mb-2">
+          "Atuamos com clientes como Ratinho Jr e grandes empresas do Paraná"
+        </p>
+        <p class="text-xs text-muted uppercase tracking-wider">
+          (sob solicitação podemos apresentar cases)
+        </p>
+      </div>
+    </div>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="py-20 md:py-32 px-6 bg-background">
+      <div class="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+        <div class="relative">
+          <div class="aspect-[4/5] bg-gray-200 overflow-hidden rounded-sm shadow-xl">
+             <img src="https://picsum.photos/id/42/800/1000" alt="Chef" class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700">
+          </div>
+          <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/10 -z-10"></div>
+        </div>
+        
+        <div>
+          <h3 class="text-accent text-sm uppercase tracking-widest font-semibold mb-4">Nossa Essência</h3>
+          <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl mb-8 leading-tight">Mais que um buffet, uma curadoria gastronômica.</h2>
+          <div class="space-y-6 text-primary/80 leading-relaxed text-lg">
+            <p>Com mais de uma década de excelência, o Buffet Premium nasceu da paixão por servir bem. Nossa missão vai além de preparar alimentos; criamos atmosferas que acolhem e celebram.</p>
+            <p>Entendemos que cada evento corporativo ou social carrega uma identidade única. Por isso, nossa equipe de chefs e maîtres trabalha em sintonia para entregar não apenas pratos excepcionais, mas uma coreografia de serviço impecável.</p>
+            <p>A segurança de contratar quem já atendeu os mais altos níveis de exigência do estado, garantindo tranquilidade total para você e seus convidados.</p>
+          </div>
+          <div class="mt-10 grid grid-cols-2 gap-8 border-t border-gray-200 pt-8">
+            <div>
+              <span class="block font-serif text-4xl text-accent mb-1">12+</span>
+              <span class="text-sm text-muted uppercase tracking-wide">Anos de experiência</span>
+            </div>
+            <div>
+              <span class="block font-serif text-4xl text-accent mb-1">500+</span>
+              <span class="text-sm text-muted uppercase tracking-wide">Eventos Realizados</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="py-20 md:py-32 px-6 bg-white">
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="font-serif text-3xl md:text-4xl mb-6">Nossos Serviços</h2>
+          <p class="text-primary/70 text-lg">Soluções completas em gastronomia para transformar qualquer ocasião em um momento memorável.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 lg:gap-12">
+          <!-- Card 1 -->
+          <div class="group p-8 border border-gray-100 bg-background hover:shadow-lg transition-all duration-300 rounded-sm">
+            <div class="mb-6 p-4 bg-white inline-block rounded-full shadow-sm group-hover:scale-110 transition-transform duration-300 text-accent">
+              <i data-lucide="briefcase" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif text-2xl mb-4">Eventos Corporativos</h3>
+            <p class="text-primary/70 leading-relaxed mb-6">Coffee breaks, almoços executivos, jantares de gala e coquetéis empresariais. Pontualidade e discrição.</p>
+            <a href="#contato" class="inline-block text-accent text-sm uppercase tracking-wider font-semibold hover:opacity-80 border-b border-accent/20 pb-1">Saiba mais</a>
+          </div>
+          <!-- Card 2 -->
+          <div class="group p-8 border border-gray-100 bg-background hover:shadow-lg transition-all duration-300 rounded-sm">
+            <div class="mb-6 p-4 bg-white inline-block rounded-full shadow-sm group-hover:scale-110 transition-transform duration-300 text-accent">
+              <i data-lucide="wine" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif text-2xl mb-4">Casamentos e Sociais</h3>
+            <p class="text-primary/70 leading-relaxed mb-6">Menus personalizados que contam histórias. Da recepção intimista às grandes celebrações.</p>
+            <a href="#contato" class="inline-block text-accent text-sm uppercase tracking-wider font-semibold hover:opacity-80 border-b border-accent/20 pb-1">Saiba mais</a>
+          </div>
+          <!-- Card 3 -->
+          <div class="group p-8 border border-gray-100 bg-background hover:shadow-lg transition-all duration-300 rounded-sm">
+            <div class="mb-6 p-4 bg-white inline-block rounded-full shadow-sm group-hover:scale-110 transition-transform duration-300 text-accent">
+              <i data-lucide="users" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif text-2xl mb-4">Eventos Institucionais</h3>
+            <p class="text-primary/70 leading-relaxed mb-6">Expertise no atendimento a órgãos públicos e grandes instituições, respeitando protocolos.</p>
+            <a href="#contato" class="inline-block text-accent text-sm uppercase tracking-wider font-semibold hover:opacity-80 border-b border-accent/20 pb-1">Saiba mais</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria" class="">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+        <div class="relative aspect-square group overflow-hidden">
+          <img src="https://picsum.photos/id/292/600/600" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[20%] group-hover:grayscale-0" alt="Evento">
+          <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+            <span class="text-white font-serif tracking-widest uppercase border border-white px-4 py-2">Detalhes</span>
+          </div>
+        </div>
+        <div class="relative aspect-square group overflow-hidden">
+          <img src="https://picsum.photos/id/225/600/800" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[20%] group-hover:grayscale-0" alt="Prato">
+          <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+            <span class="text-white font-serif tracking-widest uppercase border border-white px-4 py-2">Detalhes</span>
+          </div>
+        </div>
+        <div class="relative aspect-square group overflow-hidden">
+          <img src="https://picsum.photos/id/493/600/600" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[20%] group-hover:grayscale-0" alt="Decoração">
+          <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+            <span class="text-white font-serif tracking-widest uppercase border border-white px-4 py-2">Detalhes</span>
+          </div>
+        </div>
+        <div class="relative aspect-square group overflow-hidden">
+          <img src="https://picsum.photos/id/365/600/600" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[20%] group-hover:grayscale-0" alt="Buffet">
+          <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+            <span class="text-white font-serif tracking-widest uppercase border border-white px-4 py-2">Detalhes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULÁRIO DE CONTATO -->
+    <section id="contato" class="py-20 md:py-32 px-6 bg-background">
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="max-w-4xl mx-auto bg-white p-8 md:p-16 shadow-xl rounded-sm">
+          <div class="text-center mb-12">
+            <h2 class="font-serif text-3xl md:text-4xl mb-4">Solicite seu Orçamento</h2>
+            <p class="text-primary/70">Preencha o formulário abaixo e nossa equipe comercial entrará em contato em até 24h.</p>
+          </div>
+
+          <!-- Mensagem de Sucesso (Oculta por padrão) -->
+          <div id="form-success" class="hidden text-center py-12 animate-fade-up">
+            <div class="inline-block p-4 rounded-full bg-green-50 mb-4">
+              <i data-lucide="check" class="w-12 h-12 text-green-600"></i>
+            </div>
+            <h3 class="text-2xl font-serif mb-2">Mensagem Recebida</h3>
+            <p class="text-muted">Obrigado pelo interesse. Em breve entraremos em contato.</p>
+            <button onclick="resetForm()" class="mt-6 text-accent hover:text-accent-hover underline-offset-4 hover:underline">
+              Enviar nova mensagem
+            </button>
+          </div>
+
+          <!-- Formulário -->
+          <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label for="name" class="text-xs uppercase tracking-wider font-semibold text-muted">Nome Completo</label>
+                <input type="text" id="name" required class="w-full border-b border-gray-300 py-2 focus:border-accent focus:outline-none bg-transparent transition-colors" placeholder="Seu nome ou da empresa">
+              </div>
+              <div class="space-y-2">
+                <label for="phone" class="text-xs uppercase tracking-wider font-semibold text-muted">Telefone / WhatsApp</label>
+                <input type="tel" id="phone" required class="w-full border-b border-gray-300 py-2 focus:border-accent focus:outline-none bg-transparent transition-colors" placeholder="(00) 00000-0000">
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label for="email" class="text-xs uppercase tracking-wider font-semibold text-muted">E-mail</label>
+              <input type="email" id="email" required class="w-full border-b border-gray-300 py-2 focus:border-accent focus:outline-none bg-transparent transition-colors" placeholder="nome@exemplo.com">
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="space-y-2">
+                <label for="eventType" class="text-xs uppercase tracking-wider font-semibold text-muted">Tipo de Evento</label>
+                <select id="eventType" required class="w-full border-b border-gray-300 py-2 focus:border-accent focus:outline-none bg-transparent transition-colors text-primary">
+                  <option value="" disabled selected>Selecione...</option>
+                  <option value="Corporativo">Corporativo</option>
+                  <option value="Casamento">Casamento</option>
+                  <option value="Social">Social</option>
+                  <option value="Outro">Outro</option>
+                </select>
+              </div>
+              <div class="space-y-2">
+                <label for="guests" class="text-xs uppercase tracking-wider font-semibold text-muted">Nº Convidados</label>
+                <input type="number" id="guests" class="w-full border-b border-gray-300 py-2 focus:border-accent focus:outline-none bg-transparent transition-colors" placeholder="Ex: 150">
+              </div>
+              <div class="space-y-2">
+                <label for="date" class="text-xs uppercase tracking-wider font-semibold text-muted">Data Prevista</label>
+                <input type="date" id="date" class="w-full border-b border-gray-300 py-2 focus:border-accent focus:outline-none bg-transparent transition-colors text-muted">
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label for="message" class="text-xs uppercase tracking-wider font-semibold text-muted">Detalhes Adicionais</label>
+              <textarea id="message" rows="4" class="w-full border border-gray-200 p-3 focus:border-accent focus:outline-none bg-gray-50/50 transition-colors rounded-sm" placeholder="Conte-nos mais sobre sua necessidade..."></textarea>
+            </div>
+
+            <div class="pt-4 text-center">
+              <button type="submit" id="submit-btn" class="w-full md:w-auto min-w-[250px] bg-accent text-white hover:bg-accent-hover shadow-sm px-8 py-3.5 text-sm uppercase tracking-widest font-medium transition-all duration-300">
+                Solicitar Orçamento
+              </button>
+              <p class="mt-4 text-xs text-muted">Seus dados estão seguros. Não enviamos spam.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-primary text-white pt-20 pb-10 px-6">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16 border-b border-white/10 pb-12">
+        <div class="md:col-span-1">
+          <div class="font-serif text-2xl font-bold mb-6">
+            BUFFET <span class="text-accent">PREMIUM</span>
+          </div>
+          <p class="text-white/60 text-sm leading-relaxed">
+            Excelência gastronômica para eventos de alto padrão em Curitiba e todo o Paraná. Transformando momentos em memórias.
+          </p>
+        </div>
+        
+        <div class="md:col-span-1">
+          <h4 class="font-serif text-lg mb-6">Contato</h4>
+          <ul class="space-y-4 text-sm text-white/80">
+            <li class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-4 h-4 text-accent mt-0.5"></i>
+              <span>Av. Batel, 1230 - Batel<br />Curitiba - PR</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="phone" class="w-4 h-4 text-accent"></i>
+              <span>(41) 99999-9999</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="mail" class="w-4 h-4 text-accent"></i>
+              <span>contato@buffetpremium.com.br</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-1">
+          <h4 class="font-serif text-lg mb-6">Links Rápidos</h4>
+          <ul class="space-y-3 text-sm text-white/80">
+            <li><a href="#sobre" class="hover:text-accent transition-colors">Sobre Nós</a></li>
+            <li><a href="#servicos" class="hover:text-accent transition-colors">Eventos Corporativos</a></li>
+            <li><a href="#servicos" class="hover:text-accent transition-colors">Casamentos</a></li>
+            <li><a href="#contato" class="hover:text-accent transition-colors">Orçamento</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-1">
+          <h4 class="font-serif text-lg mb-6">Social</h4>
+          <div class="flex gap-4">
+            <a href="#" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-accent hover:border-accent transition-all rounded-full" aria-label="Instagram">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-accent hover:border-accent transition-all rounded-full" aria-label="Facebook">
+              <i data-lucide="facebook" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-accent hover:border-accent transition-all rounded-full" aria-label="LinkedIn">
+              <i data-lucide="linkedin" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs text-white/40">
+        <p>&copy; <span id="year"></span> Buffet Premium. Todos os direitos reservados.</p>
+        <p class="mt-2 md:mt-0">Desenvolvido com excelência.</p>
+      </div>
+    </footer>
+
+    <!-- STICKY MOBILE CTA -->
+    <div id="sticky-cta" class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] p-4 md:hidden z-40 transition-transform duration-300 translate-y-full border-t border-gray-100">
+      <button onclick="scrollToContact()" class="w-full bg-accent text-white py-3.5 uppercase tracking-widest font-medium text-sm shadow-lg">
+        Peça Orçamento
+      </button>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+      // Inicializar ícones
+      lucide.createIcons();
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Mobile Menu Logic
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+      const menuIcon = mobileMenuBtn.querySelector('i');
+      let isMenuOpen = false;
+
+      function toggleMobileMenu() {
+        isMenuOpen = !isMenuOpen;
+        if (isMenuOpen) {
+          mobileMenu.classList.remove('translate-x-full');
+          mobileMenu.classList.add('translate-x-0');
+          // Change icon to X (simulated by logic or replacing SVG content, simple re-render here)
+          mobileMenuBtn.innerHTML = '<i data-lucide="x" class="w-7 h-7 text-primary"></i>';
+          mobileMenuBtn.classList.remove('text-white');
+          mobileMenuBtn.classList.add('text-primary');
+          document.getElementById('logo-text').classList.remove('text-white');
+          document.getElementById('logo-text').classList.add('text-primary');
+        } else {
+          mobileMenu.classList.add('translate-x-full');
+          mobileMenu.classList.remove('translate-x-0');
+          mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-7 h-7"></i>';
+          if(window.scrollY < 50) {
+            mobileMenuBtn.classList.add('text-white');
+            mobileMenuBtn.classList.remove('text-primary');
+            document.getElementById('logo-text').classList.add('text-white');
+            document.getElementById('logo-text').classList.remove('text-primary');
+          }
+        }
+        lucide.createIcons();
+      }
+
+      mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+      mobileLinks.forEach(link => link.addEventListener('click', toggleMobileMenu));
+
+      // Scroll Logic (Header & Sticky CTA)
+      const header = document.getElementById('main-header');
+      const logoText = document.getElementById('logo-text');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const stickyCta = document.getElementById('sticky-cta');
+
+      window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY > 50;
+        
+        // Header style update
+        if (scrolled || isMenuOpen) {
+          header.classList.add('nav-scrolled');
+          header.classList.remove('nav-transparent');
+          logoText.classList.remove('text-white');
+          logoText.classList.add('text-primary');
+          mobileMenuBtn.classList.remove('text-white');
+          mobileMenuBtn.classList.add('text-primary');
+          navLinks.forEach(link => {
+            link.classList.remove('text-white/90');
+            link.classList.add('text-primary');
+          });
+        } else {
+          header.classList.remove('nav-scrolled');
+          header.classList.add('nav-transparent');
+          logoText.classList.add('text-white');
+          logoText.classList.remove('text-primary');
+          mobileMenuBtn.classList.add('text-white');
+          mobileMenuBtn.classList.remove('text-primary');
+          navLinks.forEach(link => {
+            link.classList.add('text-white/90');
+            link.classList.remove('text-primary');
+          });
+        }
+
+        // Sticky CTA visibility (Show after Hero)
+        if (window.scrollY > 600) {
+          stickyCta.classList.remove('translate-y-full');
+        } else {
+          stickyCta.classList.add('translate-y-full');
+        }
+      });
+
+      // Navigation Actions
+      function scrollToContact() {
+        document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Form Handling
+      function handleFormSubmit(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submit-btn');
+        const form = document.getElementById('contact-form');
+        const successMsg = document.getElementById('form-success');
+
+        const originalText = btn.innerText;
+        btn.innerText = 'Enviando...';
+        btn.disabled = true;
+
+        // Simular envio
+        setTimeout(() => {
+          form.classList.add('hidden');
+          successMsg.classList.remove('hidden');
+          btn.innerText = originalText;
+          btn.disabled = false;
+        }, 1500);
+      }
+
+      function resetForm() {
+        document.getElementById('contact-form').reset();
+        document.getElementById('contact-form').classList.remove('hidden');
+        document.getElementById('form-success').classList.add('hidden');
+      }
+    </script>
+  </body>
+</html>
